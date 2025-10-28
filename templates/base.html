@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Booking System - {% block title %}{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">Airbnb-lite Prototype</a></h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Listings</a> |
+            {% if session.get('logged_in') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard ({{ session['username'] }})</a> |
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </nav>
+        <hr>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <hr>
+        <p>CMPE 131 Prototype Activity </p>
+    </footer>
+</body>
+</html>

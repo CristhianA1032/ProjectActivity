@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Listings{% endblock %}
+
+{% block content %}
+    <h2>Available Stays</h2>
+    <div class="listings-grid">
+        {% for listing in listings %}
+        <div class="listing-card" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 15px;">
+            <h3><a href="{{ url_for('detail', listing_id=listing.id) }}">{{ listing.title }}</a></h3>
+            <p>Location: {{ listing.location }}</p>
+            <p>Price: <strong>{{ listing.price }}</strong></p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

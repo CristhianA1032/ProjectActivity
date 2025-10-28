@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ listing.title }}</h2>
+    <p><strong>Location:</strong> {{ listing.location }}</p>
+    <p><strong>Price:</strong> {{ listing.price }}</p>
+    <p><strong>Description:</strong> {{ listing.description }}</p>
+
+    <hr>
+
+    <h3>Book Your Stay</h3>
+    {% if session.get('logged_in') %}
+        <form action="{{ url_for('detail', listing_id=listing.id) }}" method="GET">
+            <label for="check_in">Check-in Date:</label>
+            <input type="date" id="check_in" name="check_in" required><br><br>
+
+            <label for="check_out">Check-out Date:</label>
+            <input type="date" id="check_out" name="check_out" required><br><br>
+
+            <label for="guests">Number of Guests:</label>
+            <input type="number" id="guests" name="guests" value="1" min="1" required><br><br>
+
+            <button type="submit">Confirm Booking</button>
+            <p><small>*Note: This is a prototype. The booking is simulated and not saved.</small></p>
+        </form>
+    {% else %}
+        <p>Please <a href="{{ url_for('login') }}">log in</a> to book this property.</p>
+    {% endif %}
+{% endblock %}

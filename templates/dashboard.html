@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Welcome to your Dashboard, {{ username }}!</h2>
+
+    {% if booking_success %}
+        <p style="color: green; font-weight: bold;">✅ Booking successfully submitted! (Simulated)</p>
+    {% endif %}
+
+    <hr>
+
+    <h3>Your Bookings (Placeholder Data)</h3>
+    {% if bookings %}
+        <ul>
+            {% for booking in bookings %}
+                <li>
+                    Booking #{{ booking.id }}: <strong>{{ booking.listing }}</strong>
+                    <br>
+                    Dates: {{ booking.dates }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have no current or past bookings.</p>
+    {% endif %}
+{% endblock %}
